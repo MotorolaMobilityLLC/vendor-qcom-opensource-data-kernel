@@ -1,4 +1,6 @@
 load(":define_modules.bzl", "define_modules")
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+load("@rules_devicetree//devicetree:devicetree_library.bzl", "devicetree_library")
 
 define_modules("sun", "consolidate")
 define_modules("sun", "perf")
@@ -15,4 +17,16 @@ package(
     default_visibility = [
         "//visibility:public",
     ],
+)
+
+ddk_headers(
+    name = "smem_mailbox_headers",
+    hdrs = glob(["include/*.h"]),
+    includes = ["include"],
+)
+
+devicetree_library(
+    name = "smem_mailbox_dt_headers",
+    hdrs = [":smem_mailbox_headers"],
+    includes = ["include"],
 )
