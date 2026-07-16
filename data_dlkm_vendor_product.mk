@@ -13,3 +13,7 @@ endif
 ifeq ($(TARGET_BOARD_PLATFORM), pebble)
 PRODUCT_PACKAGES += smem-mailbox.ko
 endif
+
+ifeq ($(TARGET_BOARD_PLATFORM), coast)
+PRODUCT_PACKAGES += smem-mailbox.ko
+endif
