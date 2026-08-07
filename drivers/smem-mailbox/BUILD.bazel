@@ -12,6 +12,8 @@ define_modules("art16k", "consolidate")
 define_modules("art16k", "perf")
 define_modules("pebble", "consolidate")
 define_modules("pebble", "perf")
+define_modules("coast", "consolidate")
+define_modules("coast", "perf")
 
 package(
     default_visibility = [
